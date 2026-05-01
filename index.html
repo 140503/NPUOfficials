@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>University Officials Directory</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Nilamber-Pitamber University
+        Medininagar, Palamu, Jharkhand - 822101
+        Officials</h1>
+
+    <!-- Search Bar -->
+    <input type="text" id="search" placeholder="Search officials...">
+</header>
+
+<!-- Officials Container -->
+<div class="container" id="container"></div>
+
+<script>
+let officialsData = [];
+
+// Load officials from backend when page opens
+function loadOfficials() {
+    fetch('/api/officials')
+        .then(res => res.json())
+        .then(data => {
+            officialsData = data;
+            displayOfficials(data);
+        });
+}
+
+// Display officials
+function displayOfficials(data) {
+    const container = document.getElementById('container');
+    container.innerHTML = '';
+
+    data.forEach(person => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        card.innerHTML = `
+            <img src="${person.image}" alt="Profile">
+            <h2>${person.name}</h2>
+            <span class="badge">${person.designation}</span>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+// Search function
+document.getElementById('search').addEventListener('input', (e) => {
+    const value = e.target.value.toLowerCase();
+
+    const filtered = officialsData.filter(person =>
+        person.name.toLowerCase().includes(value) ||
+        person.designation.toLowerCase().includes(value)
+    );
+
+    displayOfficials(filtered);
+});
+
+// Load data on page open
+loadOfficials();
+</script>
+
+</body>
+</html>
